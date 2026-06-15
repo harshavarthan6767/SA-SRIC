@@ -1,0 +1,11 @@
+﻿{
+  "model_name": "UNetIR2RGB baseline",
+  "checkpoint": "checkpoints/baseline_locked/unet_baseline_best_psnr30_ssim082.pth",
+  "input_shape": "[batch, 1, 256, 256]",
+  "output_shape": "[batch, 3, 256, 256]",
+  "test_tiles": 43,
+  "psnr": 30.74,
+  "ssim": 0.8208,
+  "dataset": "Landsat 8/9 Collection 2 Level-2 tiled dataset",
+  "notes": "Strong baseline model imported from Colab/Kaggle training package."
+}

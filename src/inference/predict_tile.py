@@ -9,6 +9,7 @@ import torch
 from PIL import Image
 
 from src.models.unet import UNetIR2RGB
+from src.models.sasric_model import SASRICModel
 from src.training.utils import ensure_dirs, generate_debug_tiles
 
 
@@ -20,20 +21,41 @@ def predict_tile(
     in_channels: int = 1,
     out_channels: int = 3,
     base: int = 64,
+    model_type: str = "unet"
 ) -> np.ndarray:
     """Run inference on a single IR tile and save as PNG."""
     device_obj = torch.device(device)
-    model = UNetIR2RGB(
-        in_channels=in_channels, out_channels=out_channels, base=base
-    ).to(device_obj)
-    model.load_state_dict(torch.load(checkpoint, map_location=device_obj, weights_only=True))
+    
+    if model_type == "unet":
+        model = UNetIR2RGB(
+            in_channels=in_channels, out_channels=out_channels, base=base
+        ).to(device_obj)
+        model.load_state_dict(torch.load(checkpoint, map_location=device_obj, weights_only=True))
+    elif model_type == "sasric":
+        model = SASRICModel(
+            in_channels=in_channels, base=base, semantic_classes=5
+        ).to(device_obj)
+        model.load_state_dict(torch.load(checkpoint, map_location=device_obj, weights_only=False))
+    else:
+        raise ValueError(f"Unknown model_type: {model_type}")
+        
     model.eval()
 
     ir = np.load(ir_npy).astype("float32")
     x = torch.from_numpy(ir).unsqueeze(0).to(device_obj)
 
     with torch.no_grad():
-        pred = model(x)[0].cpu().numpy()
+        if model_type == "unet":
+            pred = model(x)[0].cpu().numpy()
+            sem_pred = None
+        else:
+            out = model(x)
+            pred = out["rgb"][0].cpu().numpy()
+            if "sem_logits" in out:
+                sem_logits = out["sem_logits"][0] # [C, H, W]
+                sem_pred = torch.argmax(sem_logits, dim=0).cpu().numpy() # [H, W]
+            else:
+                sem_pred = None
 
     # CHW -> HWC
     pred = np.transpose(pred, (1, 2, 0))
@@ -42,6 +64,20 @@ def predict_tile(
     ensure_dirs(Path(out_png).parent)
     Image.fromarray(pred).save(out_png)
     print(f"Saved prediction to {out_png}")
+    
+    if sem_pred is not None:
+        sem_out_png = str(out_png).replace(".png", "_semantic.png")
+        colors = np.array([
+            [0, 0, 0],       # 0: background
+            [0, 0, 255],     # 1: water
+            [0, 255, 0],     # 2: vegetation
+            [255, 0, 0],     # 3: built-up
+            [128, 128, 128], # 4: bare soil
+        ], dtype=np.uint8)
+        sem_color = colors[sem_pred]
+        Image.fromarray(sem_color).save(sem_out_png)
+        print(f"Saved semantic mask to {sem_out_png}")
+        
     return pred
 
 
@@ -77,6 +113,7 @@ def main():
     parser.add_argument("--input", type=str, default=None)
     parser.add_argument("--output", type=str, default="outputs/predictions/prediction.png")
     parser.add_argument("--device", type=str, default=None)
+    parser.add_argument("--model-type", type=str, default="unet", choices=["unet", "sasric"])
     args = parser.parse_args()
 
     device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -102,7 +139,7 @@ def main():
 
         print("[DEBUG] Inference test passed.")
     elif args.checkpoint and args.input:
-        predict_tile(args.checkpoint, args.input, args.output, device=device)
+        predict_tile(args.checkpoint, args.input, args.output, device=device, model_type=args.model_type)
     else:
         parser.print_help()
 

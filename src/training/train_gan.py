@@ -121,6 +121,21 @@ def train_gan(args):
     sem_classes = model_cfg.get("semantic_classes", 5)
 
     G = SASRICModel(in_channels=in_ch, base=base, semantic_classes=sem_classes).to(device)
+
+    pretrained_gen = train_cfg.get("pretrained_generator", args.pretrained_generator)
+    if pretrained_gen:
+        pretrained_path = Path(pretrained_gen)
+        if pretrained_path.exists():
+            print(f"Loading pretrained RGB generator: {pretrained_path}")
+            state = torch.load(pretrained_path, map_location=device, weights_only=False)
+            if isinstance(state, dict) and "state_dict" in state:
+                state = state["state_dict"]
+            missing, unexpected = G.rgb_generator.load_state_dict(state, strict=False)
+            print(f"Missing keys: {len(missing)}")
+            print(f"Unexpected keys: {len(unexpected)}")
+        else:
+            print(f"WARNING: Pretrained generator not found at {pretrained_path}")
+
     D = PatchDiscriminator(in_channels=in_ch + 3, base=base).to(device)
 
     opt_g = torch.optim.Adam(G.parameters(), lr=lr_g, betas=(beta1, beta2))
@@ -272,6 +287,7 @@ def main():
     parser.add_argument("--device", type=str, default=None)
     parser.add_argument("--num-workers", type=int, default=None, dest="num_workers")
     parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--pretrained-generator", type=str, default=None, help="Path to pretrained baseline U-Net")
     args = parser.parse_args()
     train_gan(args)
 

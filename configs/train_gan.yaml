@@ -14,14 +14,15 @@ train:
   beta2: 0.999
   num_workers: 2
   amp: true
+  pretrained_generator: checkpoints/baseline_locked/unet_baseline_best_psnr30_ssim082.pth
 
 loss:
-  rgb_l1: 100.0
+  rgb_l1: 50.0
   ssim: 10.0
   edge: 5.0
-  gan: 1.0
+  gan: 0.5
   semantic: 2.0
-  ir_enhance: 5.0
+  ir_enhance: 2.0
 
 paths:
   train_dir: data/tiles/train
