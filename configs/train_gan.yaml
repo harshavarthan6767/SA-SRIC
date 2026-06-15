@@ -1,0 +1,29 @@
+model:
+  name: sa_sric_gan
+  in_channels: 1
+  rgb_channels: 3
+  semantic_classes: 5
+  base_channels: 64
+
+train:
+  epochs: 100
+  batch_size: 4
+  lr_g: 0.0001
+  lr_d: 0.0001
+  beta1: 0.5
+  beta2: 0.999
+  num_workers: 2
+  amp: true
+
+loss:
+  rgb_l1: 100.0
+  ssim: 10.0
+  edge: 5.0
+  gan: 1.0
+  semantic: 2.0
+  ir_enhance: 5.0
+
+paths:
+  train_dir: data/tiles/train
+  valid_dir: data/tiles/valid
+  checkpoints: checkpoints

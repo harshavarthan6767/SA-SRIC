@@ -1,0 +1,23 @@
+model:
+  name: unet_baseline
+  in_channels: 1
+  out_channels: 3
+  base_channels: 64
+
+train:
+  epochs: 60
+  batch_size: 8
+  lr: 0.0001
+  weight_decay: 0.00001
+  num_workers: 2
+  amp: true
+
+loss:
+  l1: 1.0
+  ssim: 0.2
+  edge: 0.1
+
+paths:
+  train_dir: data/tiles/train
+  valid_dir: data/tiles/valid
+  checkpoints: checkpoints

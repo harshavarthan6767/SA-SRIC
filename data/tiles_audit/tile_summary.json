@@ -1,0 +1,38 @@
+{
+  "num_scenes": 3,
+  "splits": {
+    "train": [
+      "LC09_L2SP_143051_20251227_02_T1"
+    ],
+    "valid": [
+      "LC09_L2SP_142051_20251220_02_T1"
+    ],
+    "test": [
+      "LC08_L2SP_142051_20251212_02_T1"
+    ]
+  },
+  "tile_counts": {
+    "train": 10,
+    "valid": 67,
+    "test": 33
+  },
+  "total_tiles": 110,
+  "scene_tile_counts": {
+    "LC09_L2SP_143051_20251227_02_T1": {
+      "split": "train",
+      "tiles": 10
+    },
+    "LC09_L2SP_142051_20251220_02_T1": {
+      "split": "valid",
+      "tiles": 67
+    },
+    "LC08_L2SP_142051_20251212_02_T1": {
+      "split": "test",
+      "tiles": 33
+    }
+  },
+  "tile_size": 256,
+  "stride": 256,
+  "min_valid_fraction": 0.8,
+  "seed": 42
+}

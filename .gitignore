@@ -1,0 +1,80 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+.env.*
+*.key
+*.pem
+kaggle.json
+credentials.json
+secrets.json
+
+# Project generated data
+data/raw/
+data/processed/
+data/tiles/
+roboflow_data/
+
+# Model artifacts
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Outputs and logs
+outputs/
+metrics/
+runs/
+wandb/
+tensorboard/
+logs/
+
+# Large archives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# Raster/geospatial heavy files
+*.tif
+*.tiff
+*.jp2
+*.vrt
+*.img
+*.hdf
+*.nc
+
+# Misc
+*.tmp
+*.bak
+
+# Agent logs
+.agents/

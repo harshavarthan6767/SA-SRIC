@@ -1,0 +1,46 @@
+project_name: sa-sric
+seed: 42
+aoi:
+  bbox:
+  - 79.55
+  - 12.7
+  - 80.35
+  - 13.25
+  datetime: 2022-01-01/2025-12-31
+  max_cloud_cover: 20.0
+  region_name: chennai
+landsat:
+  collection: landsat-c2-l2
+  platforms:
+  - landsat-8
+  - landsat-9
+  input_asset_candidates:
+  - ST_B10
+  - lwir11
+  - TIRS_B10
+  rgb_assets:
+  - red
+  - green
+  - blue
+  extra_assets_for_semantics:
+  - nir08
+  - swir16
+  qa_asset_candidates:
+  - qa_pixel
+  - QA_PIXEL
+preprocessing:
+  tile_size: 256
+  stride: 256
+  min_valid_fraction: 0.8
+  normalize_ir_percentiles:
+  - 2
+  - 98
+  rgb_clip_range:
+  - 0.0
+  - 1.0
+  output_dtype: float32
+split:
+  train: 0.7
+  valid: 0.15
+  test: 0.15
+  split_by_scene: true

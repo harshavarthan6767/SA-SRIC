@@ -1,0 +1,29 @@
+{
+  "scene_id": "LC09_L2SP_142051_20251220_02_T1",
+  "shape": [
+    2041,
+    2902
+  ],
+  "assets_used": {
+    "ir": "lwir11",
+    "red": "red",
+    "green": "green",
+    "blue": "blue",
+    "nir": "nir08",
+    "swir": "swir16",
+    "qa": "qa_pixel"
+  },
+  "ir_range": [
+    0.0,
+    1.0
+  ],
+  "rgb_range": [
+    0.0,
+    0.0
+  ],
+  "valid_fraction": 0.9422751917868398,
+  "semantic_class_counts": {
+    "0": 341903,
+    "4": 5581079
+  }
+}
