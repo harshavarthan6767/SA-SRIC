@@ -39,6 +39,8 @@ secrets.json
 data/raw/
 data/processed/
 data/tiles/
+data/processed_audit/
+data/tiles_audit/
 roboflow_data/
 
 # Model artifacts
@@ -55,6 +57,18 @@ runs/
 wandb/
 tensorboard/
 logs/
+
+# Final model packages / local trained outputs
+final_model*/
+final_model_clean/
+final_model_clean.zip
+final_sa_sric_model_package/
+final_sa_sric_model_package.zip
+sa_sric_trained_artifacts/
+sa_sric_trained_artifacts.zip
+
+# Local trained config backups
+configs/trained_run_backup/
 
 # Large archives
 *.zip
@@ -75,6 +89,3 @@ logs/
 # Misc
 *.tmp
 *.bak
-
-# Agent logs
-.agents/
