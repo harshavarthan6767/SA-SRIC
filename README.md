@@ -70,6 +70,18 @@ sa-sric/
 
 ## Quick Start
 
+### Colab Quick Start with Git LFS
+
+1. Open `notebooks/SA_SRIC_GitLFS_Colab_HighData_GAN.ipynb` in Colab.
+2. Enable GPU (Runtime -> Change runtime type -> GPU).
+3. Run all cells.
+4. The checkpoint is downloaded using Git LFS automatically.
+5. Dataset is generated in Colab.
+6. Final outputs are saved to Google Drive.
+
+*Note: If Git LFS quota fails, manually upload `unet_baseline_best.pth` to Colab or Google Drive.*
+
+
 ### 1. Install Dependencies
 
 ```bash
